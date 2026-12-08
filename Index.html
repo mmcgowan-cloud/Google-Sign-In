@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Sign-in — Classroom Security Exercise</title>
+  <style>
+    :root { color-scheme: light; --blue:#1a73e8; --ink:#202124; --muted:#5f6368; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: #fff; color: var(--ink);
+      font: 14px/1.5 Arial, Helvetica, sans-serif;
+      display: grid; place-items: center; padding: 28px 16px;
+    }
+    .page { width: min(100%, 450px); }
+    .card {
+      border: 1px solid #dadce0; border-radius: 8px; padding: 42px 40px 34px;
+      text-align: center;
+    }
+    .mark { font-size: 27px; font-weight: 600; letter-spacing: -1.2px; margin-bottom: 8px; }
+    .mark .g { color:#4285f4; } .mark .m { color:#ea4335; }
+    h1 { font-size: 24px; font-weight: 400; margin: 0 0 8px; }
+    .sub { font-size: 16px; margin: 0 0 30px; }
+    .field { text-align: left; margin: 0 0 20px; }
+    label { display:block; color:var(--muted); font-size:13px; margin:0 0 6px; }
+    input {
+      width:100%; height:54px; border:1px solid #dadce0; border-radius:4px;
+      padding: 0 12px; font-size:16px; outline:none;
+    }
+    input:focus { border:2px solid var(--blue); padding-left:11px; }
+    .forgot { text-align:left; margin-top:-10px; margin-bottom:28px; }
+    a { color:var(--blue); text-decoration:none; font-weight:600; }
+    a:hover { text-decoration:underline; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .guest { text-align:left; color:var(--muted); font-size:13px; margin:30px 0 32px; }
+    button {
+      border:0; border-radius:4px; background:var(--blue); color:white;
+      font-weight:600; padding:10px 24px; font-size:14px; cursor:pointer;
+    }
+    button:hover { background:#1765cc; }
+    .foot { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; padding:22px 8px; }
+    .foot a { color:var(--muted); font-weight:400; }
+    .clue-note {
+      margin: 18px auto 0; max-width: 390px; border:1px dashed #c6a15b;
+      background:#fff8e8; border-radius:6px; padding:10px 12px;
+      color:#5f4b25; font-size:12px; text-align:left;
+    }
+    #message {
+      display:none; margin-top:18px; padding:12px; border-radius:6px;
+      background:#e8f0fe; color:#174ea6; text-align:left;
+    }
+    @media (max-width:480px) { .card { padding:32px 22px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="heading">
+      <div class="mark" aria-label="Gmail-style classroom mockup">
+        <span class="g">G</span><span class="m">m</span>ail
+      </div>
+      <h1 id="heading">Sign in to your Gmial account</h1>
+      <p class="sub">Use your email account</p>
+
+      <!-- CLASSROOM SAFETY: This form is intentionally offline.
+           It does not send, save, or transmit anything entered. -->
+      <form id="demoForm">
+        <div class="field">
+          <label for="email">Email or phone</label>
+          <input id="email" name="email" type="text" autocomplete="off"
+                 placeholder="Email or phone" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password"
+                 autocomplete="new-password" placeholder="Enter password">
+        </div>
+        <div class="forgot"><a href="#" id="forgot">Forgot password?</a></div>
+        <div class="row">
+          <a href="#" id="create">Create account</a>
+          <button type="submit">Next</button>
+        </div>
+      </form>
+      <p class="guest">Not your computer? Use Guest mode to sign in privately.</p>
+      <div id="message" role="status">
+        <strong>YOU GOT HACKED! (SIMULATION)</strong><br>
+        A suspicious page could trick you into giving away your password.
+        This demo did not send or save your information. Never enter a real
+        password unless you have independently verified the website address.
+      </div>
+    </section>
+    <footer class="foot">
+      <span>English (United States) ▾</span>
+      <span><a href="#">Help</a> &nbsp; <a href="#">Privacy</a> &nbsp; <a href="#">Terms</a></span>
+    </footer>
+  </main>
+  <script>
+    // No network requests, storage, or credential handling.
+    document.getElementById('demoForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      document.getElementById('message').style.display = 'block';
+      document.getElementById('password').value = '';
+      alert('YOU GOT HACKED! (SIMULATION)\n\nThis page was designed to demonstrate how a fake sign-in page can trick people. No password was sent or saved.');
+    });
+    document.getElementById('forgot').addEventListener('click', function (event) {
+      event.preventDefault();
+      alert('Training clue: check the website address before using account-recovery links.');
+    });
+    document.getElementById('create').addEventListener('click', function (event) {
+      event.preventDefault();
+      alert('Training clue: links on an unexpected sign-in page deserve scrutiny.');
+    });
+  </script>
+</body>
+</html>
